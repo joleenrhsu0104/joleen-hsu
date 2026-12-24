@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import {
-  Instrument_Serif,
   Instrument_Sans,
   B612_Mono,
   Zalando_Sans_SemiExpanded,
 } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ScrollUpNav from "./components/ScrollUpNav";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+// Fraunces (OFL) — variable font with weight + optical-size axes, served
+// from app/fraunces. Declared at a single weight of 200 (Extra Light): the
+// descriptor clamps the wght axis, so any font-weight a component asks for
+// still renders Extra Light. Optical size follows font-size automatically.
+const fraunces = localFont({
   variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fraunces/Fraunces-opsz-normal.woff2", weight: "200", style: "normal" },
+    { path: "./fraunces/Fraunces-opsz-italic.woff2", weight: "200", style: "italic" },
+  ],
+  display: "swap",
 });
 
 const instrumentSans = Instrument_Sans({
@@ -82,7 +88,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${instrumentSans.variable} ${b612Mono.variable} ${zalandoSans.variable} antialiased`}
+      className={`${fraunces.variable} ${instrumentSans.variable} ${b612Mono.variable} ${zalandoSans.variable} antialiased`}
     >
       <body>
         {/* Fixed nav that reveals on scroll-up, hides on scroll-

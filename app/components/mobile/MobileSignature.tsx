@@ -114,36 +114,36 @@ export default function MobileSignature() {
       <a
         href="mailto:hi@joleen.design"
         aria-label="Email hi@joleen.design"
-        className="absolute font-serif text-fill-image animate-water-drift text-center block"
+        className="absolute block"
         style={{
+
           left: "calc(var(--u-m) * 20)",
           right: "calc(var(--u-m) * 20)",
-          bottom: "calc(var(--u-m) * 24)",
-          // Font sized to fill the 16-char string edge-to-edge in
-          // the container (100vw − 40u-m for the ±20u-m insets),
-          // so the wordmark's left/right edges land on the same
-          // vertical rules as the top-left logo and top-right nav.
-          // 15vw hits ~59px at 393vw (fits with ~3px margin) and
-          // scales cleanly up through the 800px mobile ceiling.
-          // Capped at 140px so it doesn't runaway on tablet-width
-          // mobile viewports.
-          fontSize: "max(12px, min(150px, 16vw))",
-          letterSpacing: "calc(var(--u-m) * -1.3)",
-          // Bumped 1.05 → 1.4 so the serif italic descenders
-          // (j, g) and ascenders (h, l, d) aren't clipped by
-          // the tight line box that background-clip: text uses
-          // as its mask boundary.
-          lineHeight: 1.4,
-          margin: 0,
-          backgroundImage: `url(${HEADLINE_TEXTURE})`,
-          backgroundSize: "130% 320%",
-          backgroundPosition: "-12% 0",
-          backgroundRepeat: "no-repeat",
-          whiteSpace: "nowrap",
+          bottom: 0,
           zIndex: 10,
+          aspectRatio: "1844 / 195",
+          // Soft drop shadow so the water-fill letters stay legible
+          // where they cross the dark portrait. It lives on this
+          // wrapper because a mask would clip a shadow on the masked
+          // element itself.
+          filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.16))",
         }}
       >
-        hi@joleen.design
+        <span
+          className="animate-water-drift block size-full"
+          style={{
+          WebkitMaskImage: "url(/images/footer-mask.svg)",
+          maskImage: "url(/images/footer-mask.svg)",
+          WebkitMaskSize: "100% 100%",
+          maskSize: "100% 100%",
+          WebkitMaskRepeat: "no-repeat",
+          maskRepeat: "no-repeat",
+          aspectRatio: "1844 / 195",
+          backgroundImage: `url(${HEADLINE_TEXTURE})`,
+          backgroundSize: "140% auto",
+          backgroundRepeat: "no-repeat",
+          }}
+        />
       </a>
     </section>
   );

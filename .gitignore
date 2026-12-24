@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# PP Fragment — personal-use license: never commit font files to a public repo
+/app/fonts/

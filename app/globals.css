@@ -51,7 +51,23 @@ body {
   font-family: var(--font-serif), serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
   margin: 0;
+}
+
+/* Fraunces tracking. Change this one value to tune every serif line on
+   the site (-0.02em = -2%). Existing components set tracking inline (tuned
+   for Instrument Serif), and most serif text inherits the body font, so
+   override any inline tracking unless the element is explicitly sans or
+   mono. */
+:root {
+  --serif-tracking: -0.02em;
+}
+
+[style*="letter-spacing"]:not(.font-sans):not(.font-mono):not([style*="--font-sans"]):not([style*="--font-mono"]),
+.font-serif,
+.font-serif * {
+  letter-spacing: var(--serif-tracking) !important;
 }
 
 /* Note: `scroll-behavior: smooth` is intentionally NOT set on html
