@@ -56,12 +56,12 @@ body {
 }
 
 /* Fraunces tracking. Change this one value to tune every serif line on
-   the site (-0.02em = -2%). Existing components set tracking inline (tuned
+   the site (-0.06em = -6%). Existing components set tracking inline (tuned
    for Instrument Serif), and most serif text inherits the body font, so
    override any inline tracking unless the element is explicitly sans or
    mono. */
 :root {
-  --serif-tracking: -0.02em;
+  --serif-tracking: -0.06em;
 }
 
 [style*="letter-spacing"]:not(.font-sans):not(.font-mono):not([style*="--font-sans"]):not([style*="--font-mono"]),

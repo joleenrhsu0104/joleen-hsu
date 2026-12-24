@@ -11,14 +11,14 @@ import ScrollUpNav from "./components/ScrollUpNav";
 import "./globals.css";
 
 // Fraunces (OFL) — variable font with weight + optical-size axes, served
-// from app/fraunces. Declared at a single weight of 200 (Extra Light): the
+// from app/fraunces. Declared at a single weight of 300 (Light): the
 // descriptor clamps the wght axis, so any font-weight a component asks for
-// still renders Extra Light. Optical size follows font-size automatically.
+// still renders Light. Optical size follows font-size automatically.
 const fraunces = localFont({
   variable: "--font-serif",
   src: [
-    { path: "./fraunces/Fraunces-opsz-normal.woff2", weight: "200", style: "normal" },
-    { path: "./fraunces/Fraunces-opsz-italic.woff2", weight: "200", style: "italic" },
+    { path: "./fraunces/Fraunces-opsz-normal.woff2", weight: "300", style: "normal" },
+    { path: "./fraunces/Fraunces-opsz-italic.woff2", weight: "300", style: "italic" },
   ],
   display: "swap",
 });
