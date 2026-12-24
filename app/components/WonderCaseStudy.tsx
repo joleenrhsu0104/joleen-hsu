@@ -1240,8 +1240,7 @@ function ClosingSection() {
             }}
           >
             From 2021&ndash;2024, I was 1 of 2 product designers, and
-            touched almost every screen of the entire product suite.
-            <br />
+            touched almost every screen of the entire product suite.{" "}
             To see more of my work, check out{" "}
             <a
               href="https://wonder.com"
@@ -2035,8 +2034,7 @@ function WonderMobile() {
           }}
         >
           From 2021&ndash;2024, I was 1 of 2 product designers, and
-          touched almost every screen of the entire product suite.
-          <br />
+          touched almost every screen of the entire product suite.{" "}
           To see more of my work, check out{" "}
           <a
             href="https://wonder.com"

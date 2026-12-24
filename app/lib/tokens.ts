@@ -60,7 +60,7 @@ export const INK_RGB = "35, 31, 32";
 // mobile size (design-px on 390 canvas), plus its tracking and the
 // recommended font family.
 //
-// `family` is one of: 'serif' (Instrument Serif), 'sans' (Instrument
+// `family` is one of: 'serif' (Fraunces), 'sans' (Instrument
 // Sans), 'mono' (B612 Mono). The CSS variables `--font-serif`,
 // `--font-sans`, `--font-mono` resolve to the loaded Google Fonts.
 
@@ -219,6 +219,7 @@ export function t(token: TypeToken, variant: "desktop" | "mobile" = "desktop") {
   return {
     fontFamily: `var(--font-${style.family})`,
     fontSize: u(size, variant === "mobile"),
-    letterSpacing: u(tracking, variant === "mobile"),
+    // Serif (Fraunces) tracking comes from --serif-tracking (globals.css).
+    letterSpacing: style.family === "serif" ? "var(--serif-tracking)" : u(tracking, variant === "mobile"),
   };
 }

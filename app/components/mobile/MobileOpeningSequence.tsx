@@ -9,7 +9,7 @@ import ScrollNavLink from "../ScrollNavLink";
  * OpeningSequence. Mirrors the desktop composition on a narrower
  * canvas:
  *
- *   • Top-left: live Los Angeles time
+ *   • Top-left: live Brooklyn (Eastern) time
  *   • Top-right: horizontal Work / Contact / LinkedIn nav
  *     (matches the mobile signature footer for consistency)
  *   • Centered: JOLEEN.DESIGN logo image
@@ -25,7 +25,7 @@ import ScrollNavLink from "../ScrollNavLink";
 // Live LA time — same helper as desktop.
 function formatLATime(): string {
   const raw = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
+    timeZone: "America/New_York",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
@@ -360,7 +360,7 @@ export default function MobileOpeningSequence() {
         }}
         aria-live="polite"
       >
-        {laTime ? `(Los Angeles ${laTime})` : ""}
+        {laTime ? `(Brooklyn, NY ${laTime})` : ""}
       </div>
 
       {/* Top-right: horizontal nav — Work · Contact · LinkedIn.

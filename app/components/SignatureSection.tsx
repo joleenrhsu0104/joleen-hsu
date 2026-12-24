@@ -111,8 +111,9 @@ export default function SignatureSection() {
 
       {/* Giant "hi@joleen.design" wordmark — image-fill text with a
           subtle drifting background to mimic the movement of water.
-          Font size 340u fits the 16-char string inside the 1920u
-          canvas with comfortable margin on each side.
+          The letters are the outlined footer logo used as a CSS mask
+          (/images/footer-mask.svg); the drifting texture shows only
+          through the letter shapes, and nothing can clip a descender.
 
           mailto: link so a click opens the visitor's mail client
           and a native text-selection drag / right-click still lets
@@ -121,23 +122,38 @@ export default function SignatureSection() {
       <a
         href="mailto:hi@joleen.design"
         aria-label="Email hi@joleen.design"
-        className="absolute font-serif text-fill-image animate-water-drift text-center block"
+        className="absolute block"
         style={{
-          left: "50%",
-          top: "calc(var(--u) * 500)",
-          transform: "translateX(-50%)",
-          width: "calc(var(--u) * 1920)",
-          fontSize: "max(14px, calc(var(--u) * 340))",
-          letterSpacing: "calc(var(--u) * -6.8)",
-          lineHeight: 1.1,
-          margin: 0,
-          backgroundImage: `url(${HEADLINE_TEXTURE})`,
-          backgroundSize: "117% 291%",
-          backgroundRepeat: "no-repeat",
-          whiteSpace: "nowrap",
+
+          // Pinned to the bottom of the footer, with the same 70u
+          // side insets as the logo and nav above so the wordmark's
+          // left and right edges land on the same vertical rules.
+          left: "calc(var(--u) * 70)",
+          right: "calc(var(--u) * 70)",
+          bottom: 0,
+          aspectRatio: "1844 / 195",
+          // Soft drop shadow so the water-fill letters stay legible
+          // where they cross the dark portrait. It lives on this
+          // wrapper because a mask would clip a shadow on the masked
+          // element itself.
+          filter: "drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 24) rgba(0,0,0,0.16))",
         }}
       >
-        hi@joleen.design
+        <span
+          className="animate-water-drift block size-full"
+          style={{
+          WebkitMaskImage: "url(/images/footer-mask.svg)",
+          maskImage: "url(/images/footer-mask.svg)",
+          WebkitMaskSize: "100% 100%",
+          maskSize: "100% 100%",
+          WebkitMaskRepeat: "no-repeat",
+          maskRepeat: "no-repeat",
+          aspectRatio: "1844 / 195",
+          backgroundImage: `url(${HEADLINE_TEXTURE})`,
+          backgroundSize: "130% auto",
+          backgroundRepeat: "no-repeat",
+          }}
+        />
       </a>
       </div>
     </section>

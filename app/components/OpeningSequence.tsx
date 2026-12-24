@@ -7,14 +7,14 @@ import ScrollNavLink from "./ScrollNavLink";
 
 /**
  * Format the current LA time as "9:08am" / "12:34pm". Intl handles
- * DST + timezone offsets so we always get wall-clock time in LA, no
+ * DST + timezone offsets so we always get wall-clock time in New York, no
  * matter where the visitor is. The trailing " AM"/" PM" from
  * en-US is collapsed to lowercase "am"/"pm" without the space to
  * match the design.
  */
 function formatLATime(): string {
   const raw = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
+    timeZone: "America/New_York",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
@@ -548,7 +548,7 @@ export default function OpeningSequence() {
         );
       })}
 
-      {/* Live Los Angeles time — top-left corner. Empty on the
+      {/* Live Brooklyn (Eastern) time — top-left corner. Empty on the
           first (SSR) render; the mount effect fills it in and
           refreshes every 20s so the displayed minute is never more
           than that stale. */}
@@ -566,7 +566,7 @@ export default function OpeningSequence() {
         }}
         aria-live="polite"
       >
-        {laTime ? `(Los Angeles ${laTime})` : ""}
+        {laTime ? `(Brooklyn, NY ${laTime})` : ""}
       </div>
 
       {/* Nav top-right — same font-sans Medium / title-case / -2%
